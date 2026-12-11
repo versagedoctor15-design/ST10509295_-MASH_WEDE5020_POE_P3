@@ -210,7 +210,7 @@ function initMap() {
   }).addTo(mapEl);
   L.marker([-25.7479, 28.2293])
     .addTo(leafletMap)
-    .bindPopup("<strong>THE CAPITAL APPAREL</strong><br>123 Church Street, Pretoria CBD")
+    .bindPopup("<strong>THE CAPITAL APPAREL</strong><br>619 Stanza Bopape Street, Arcadia, Pretoria, 0083")
     .openPopup();
 }
 
