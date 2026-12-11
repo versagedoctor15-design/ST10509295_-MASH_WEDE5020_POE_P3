@@ -1,40 +1,86 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contact | THE CAPITAL APPAREL</title>
-    <link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact THE CAPITAL APPAREL in Pretoria. View our Arcadia and Pretoria CBD details, interactive map, and send a message or email enquiry.">
+  <meta name="keywords" content="THE CAPITAL APPAREL contact, Pretoria streetwear store, Arcadia Pretoria, info@thecapitalapparel.co.za">
+  <link rel="canonical" href="https://thecapitalapparel-st10509295.netlify.app/contact.html">
+  <title>Contact | THE CAPITAL APPAREL - Pretoria Streetwear</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Oswald:wght@700&display=swap" rel="stylesheet">
 </head>
 <body>
-    <header>
-        <div class="logo">THE CAPITAL APPAREL</div>
-        <nav>
-            <a href="index.html">Home</a>
-            <a href="about.html">About</a>
-            <a href="gallery.html">Gallery</a>
-            <a href="enqueries.html">Enqueries</a>
-            <a href="contact.html">Contact</a>
-        </nav>
-    </header>
-
-    <div class="container">
-        <h1>Get In Touch</h1>
-        <p>Email: <b>info@thecapitalapparel.co.za</b></p>
-        <p>Phone: <b>+27 75 215 5051</b></p>
-        <p>Address: <b>619 Stanza Bopape Street,Arcadia Pretoria, 0083</b></p>
-        
-        <h2>Send us a message</h2>
-        <form>
-            <input type="text" placeholder="Your Name" style="width:100%; padding:10px; margin:10px 0;">
-            <input type="email" placeholder="Your Email" style="width:100%; padding:10px; margin:10px 0;">
-            <textarea placeholder="Message" rows="5" style="width:100%; padding:10px; margin:10px 0;"></textarea>
-            <button type="submit" class="btn">Send Message</button>
-        </form>
+  <header>
+    <div class="logo">
+      <a href="index.html"><img src="images/logo.jpeg" alt="THE CAPITAL APPAREL logo" style="height:55px;"></a>
     </div>
+    <button type="button" class="hamburger" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="enquiries.html">Enquiries</a></li>
+        <li><a href="contact.html" aria-current="page">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
 
-     <footer>
-        <p>&copy; 2023 through 2026 THE CAPITAL APPAREL now.gg, All Rights Reserved worldwide.</p>
-    </footer>
-</body>
-</html>
+  <main class="container">
+    <h1>Get In Touch</h1>
+    <p>Reach out to <strong>THE CAPITAL APPAREL</strong> for general questions, customer support, or collaborations.</p>
+
+    <section class="contact-details" aria-label="Business Contact Details">
+      <h2>Business Details</h2>
+      <p><strong>Email:</strong> <a href="mailto:info@thecapitalapparel.co.za">info@thecapitalapparel.co.za</a></p>
+      <p><strong>Phone:</strong> <a href="tel:+27752155051">+27 75 215 5051</a></p>
+      <p><strong>Address:</strong> 619 Stanza Bopape Street, Arcadia, Pretoria, 0083</p>
+    </section>
+
+    <section class="contact-form-section" aria-label="Send Us a Message">
+      <h2>Send Us a Message</h2>
+
+      <div id="contactErrors" class="error-box" style="display:none;" role="alert" aria-live="assertive"></div>
+      <div id="contactStatus" style="display:none;"></div>
+
+      <form id="contactForm" novalidate>
+        <div class="form-group">
+          <label for="cName">Your Name</label>
+          <input type="text" id="cName" name="cName" placeholder="Your Name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="cEmail">Your Email</label>
+          <input type="email" id="cEmail" name="cEmail" placeholder="Your Email" required>
+        </div>
+
+        <div class="form-group">
+          <label for="cType">Enquiry Type</label>
+          <select id="cType" name="cType" required>
+            <option value="">-- Select an option --</option>
+            <option value="General">General</option>
+            <option value="Support">Support</option>
+            <option value="Collaboration">Collaboration</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="cMessage">Message (minimum 20 characters)</label>
+          <textarea id="cMessage" name="cMessage" rows="5" placeholder="Message" required></textarea>
+        </div>
+
+        <button type="submit" class="btn">Send Message</button>
+      </form>
+    </section>
+
+    <section class="map-section" aria-label="Pretoria Location Map">
+      <h2>Our Location in Pretoria</h2>
+      <div id="map" style="height:380px;width:100%;border-radius:8px;"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; <span id="year">2026</span> THE CAPITAL APPAREL. All rights reserved.</p>
+    <button type="button" id="backTo
