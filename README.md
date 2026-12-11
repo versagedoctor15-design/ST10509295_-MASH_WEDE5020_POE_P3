@@ -1,68 +1,73 @@
-# THE CAPITAL APPAREL - Streetwear Brand Website
-### WEDE5020 POE Part 3 | ST10509295 - MASH
+THE CAPITAL APPAREL — WEDE5020 POE Part 3
 
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![Netlify](https://img.shields.io/badge/Netlify-00C7B7?style=for-the-badge&logo=netlify&logoColor=white)
+Student Number: ST10509295
 
-**Live Site:** https://thecapitalapparel-st10509295.netlify.app
-**GitHub Repo:** https://github.com/versagedoctor15-design/ST10509295_-MASH_WEDE5020_POE_P3
+Student Name: Karabo Mashishi
 
-A fully responsive, interactive, and SEO-optimized e-commerce showcase website for **THE CAPITAL APPAREL**, a streetwear brand based in Pretoria, South Africa. Built as final submission for WEDE5020 POE Part 3.
+Module: WEDE5020 — Web Development (Introduction)
 
----
+Organization: THE CAPITAL APPAREL (Pretoria, South Africa)
 
-### 🚀 Live Demo
-**Netlify (Production):** https://thecapitalapparel-st10509295.netlify.app
+Live Deployment (Netlify): https://thecapitalapparel-st10509295.netlify.app
 
----
+GitHub Repository: https://github.com/versagedoctor15-design/ST10509295_-MASH_WEDE5020_POE_P3
 
-### ✨ Part 3 Features Implemented
+1. Project Overview
 
-#### 1. JavaScript Interactivity (`js/main.js`)
-- ✅ **Form Validation** - Custom validation with regex (SA Phone: `0[0-9]{9}`, Email, Name min 2 chars, Message min 10/20)
-- ✅ **No Page Reload** - AJAX-style submission with `preventDefault()` + Success/Error boxes
-- ✅ **Search, Filter & Sort** - Live search + category filter + price/name sorting on Gallery page
-- ✅ **Lightbox Modal** - Click product to view large image + details (close on X, outside click, ESC key)
-- ✅ **Accordion & Tabs** - FAQ accordion + Enquiry type tabs (General/Support/Collab)
-- ✅ **Leaflet Map** - Interactive map showing Pretoria location `-25.7479, 28.2293`
-- ✅ **UX Enhancements** - Back-to-top button, hamburger menu, fade-in on scroll via IntersectionObserver, dynamic footer year
+THE CAPITAL APPAREL is a responsive, interactive streetwear showcase and customer enquiry web application based in Pretoria, South Africa. Developed across Parts 1, 2, and 3 of the WEDE5020 Portfolio of Evidence (POE), the Part 3 release transforms the static Part 2 prototype into a dynamic, search-engine-optimised, and publicly hosted web application.
 
-#### 2. SEO Optimization
-- ✅ **Meta Tags** - Unique titles & descriptions for each page, Open Graph tags, keywords
-- ✅ **robots.txt** - Allows all, points to sitemap
-- ✅ **sitemap.xml** - Lists all pages with priorities
-- ✅ **Semantic HTML5** - header, nav, main, section, article, footer
-- ✅ **Alt Text** - All images have descriptive alt attributes
-- ✅ **Performance** - Compressed images, defer JS, lazy loading, 90+ PageSpeed score
-- ✅ **Favicon & Canonical URL**
+Core Features
 
-#### 3. Deployment
-- ✅ **GitHub** - Version controlled with 15+ commits
-- ✅ **Netlify** - Continuous Deployment from GitHub, HTTPS enabled, Custom domain
+Dynamic Product Gallery (gallery.html & js/main.js): Renders 6 streetwear items dynamically from a structured JavaScript array with live product counts (Showing X of 6 products).
 
----
+Live Search, Category Filter & Sorting: Real-time keyword search, category filtering (All, Men, Women, Unisex, Hoodies & Crewnecks), and price/alphabetical sorting (Low to High, High to Low, Name A–Z).
 
-### 📁 Project Structure
+Responsive Lightbox & Product Enquiry Modal: Clicking any product image opens a keyboard-accessible (ESC or click outside) full-view lightbox with caption details; clicking Enquire launches a quick-enquiry modal.
+
+Validated Enquiry & Contact Forms (enqueries.html & contact.html): Client-side validation with regular expressions, accessible <label for="..."> associations, .error field highlighting, .error-box summaries, and asynchronous .success-box confirmation states.
+
+Interactive FAQ Accordion & Leaflet Map: Single-open FAQ accordion on enqueries.html and an interactive OpenStreetMap/Leaflet map on contact.html pinned to Pretoria (-25.7479, 28.2293).
+
+On-Page & Technical SEO: Unique <title>, <meta name="description">, <meta name="keywords">, <link rel="canonical">, semantic HTML5 landmarks, robots.txt, and sitemap.xml.
+
+2. Folder Structure
 
 ST10509295_MASH_WEDE5020_POE_P3/
-│
-├── index.html              # Homepage
-├── about.html              # About us
-├── gallery.html            # Products with Search/Filter/Sort + Lightbox
-├── enquiry.html            # Enquiry form with Tabs + Accordion + Validation
-├── contact.html            # Contact form + Leaflet Map
-│
+├── index.html          # Home page with brand hero and navigation
+├── about.html          # Brand story and mission statement
+├── gallery.html        # Dynamic product gallery, filters, search, sort & lightbox
+├── enqueries.html      # Product/order enquiry form with validation & FAQ accordion
+├── contact.html        # Business contact details, contact form & Leaflet map
 ├── css/
-│   └── style.css           # Main stylesheet (responsive, animations, error/success boxes)
-│
+│   └── style.css       # Responsive grid/flex layout, mobile menu, lightbox & form styles
 ├── js/
-│   └── main.js             # All JavaScript functionality (900+ lines)
-│
-├── images/                 # All optimized product & brand images
-│
-├── robots.txt              # SEO: Allows crawling, points to sitemap
-├── sitemap.xml             # SEO: Lists all pages for Google
-├── favicon.ico             # Browser tab icon
-└── README.md               # This file
+│   └── main.js         # Dynamic rendering, search/filter/sort, validation, map & UI controls
+├── images/             # Optimised JPEG product photography and brand logo (<200 KB each)
+├── robots.txt          # Search engine crawl rules and live sitemap reference
+├── sitemap.xml         # XML sitemap covering all 5 live HTML pages
+├── CHANGELOG.md        # Detailed Part 2 to Part 3 development and feedback changelog
+└── README.md           # Project documentation and deployment guide
+
+
+3. Technologies Used
+
+HTML5: Semantic structure (<header>, <nav>, <main>, <section>, <article>, <footer>) and accessible form labels.
+
+CSS3: Custom properties (:root), CSS Grid, Flexbox, responsive media queries (1023px and 767px breakpoints), and keyframe animations.
+
+JavaScript (ES6+): DOM manipulation, IntersectionObserver scroll animations, regular expression form validation, and event delegation.
+
+Leaflet.js (v1.9.4): Interactive OpenStreetMap integration on contact.html.
+
+Git, GitHub & Netlify: Version control with descriptive commits and automated continuous deployment over HTTPS.
+
+4. Local Setup & Verification
+
+Clone the repository:
+
+git clone https://github.com/versagedoctor15-design/ST10509295_-MASH_WEDE5020_POE_P3.git
+
+
+Open index.html in a modern browser (or serve via VS Code Live Server).
+
+Verify all 5 pages (index.html, about.html, gallery.html, enqueries.html, contact.html), sitemap.xml, and robots.txt load with zero console errors.
