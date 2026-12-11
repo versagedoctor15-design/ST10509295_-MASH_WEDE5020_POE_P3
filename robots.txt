@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Sitemap: https://thecapitalapparel.netlify.app/sitemap.xml
