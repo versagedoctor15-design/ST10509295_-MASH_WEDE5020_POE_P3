@@ -1,124 +1,85 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gallery | THE CAPITAL APPAREL</title>
-<link rel="stylesheet" href="css/style.css">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Oswald:wght@700&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Shop THE CAPITAL APPAREL streetwear in Pretoria. Browse tees, hoodies, and crewnecks with live search, category filtering, sorting, and lightbox previews.">
+  <meta name="keywords" content="THE CAPITAL APPAREL, Pretoria streetwear, South African fashion, hoodies, tees, crewnecks">
+  <link rel="canonical" href="https://thecapitalapparel-st10509295.netlify.app/gallery.html">
+  <title>Gallery | THE CAPITAL APPAREL - Pretoria Streetwear</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Oswald:wght@700&display=swap" rel="stylesheet">
 </head>
 <body>
-<header>
-  <div class="logo"><a href="index.html"><img src="images/logo.jpeg" alt="Logo" style="height:55px;"></a></div>
-  <nav>
-    <a href="index.html">Home</a>
-    <a href="about.html">About</a>
-    <a href="gallery.html">Gallery</a>
-    <a href="enquiries.html">Enquiries</a>
-    <a href="contact.html">Contact</a>
-  </nav>
-</header>
+  <header>
+    <div class="logo">
+      <a href="index.html"><img src="images/logo.jpeg" alt="THE CAPITAL APPAREL logo" style="height:55px;"></a>
+    </div>
+    <button type="button" class="hamburger" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="gallery.html" aria-current="page">Gallery</a></li>
+        <li><a href="enquiries.html">Enquiries</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
 
-<main class="container">
-<h1>Our Collection</h1>
+  <main class="container">
+    <h1>Our Collection</h1>
 
-<div class="filters">
-  <button class="active">All</button>
-  <button>Men</button>
-  <button>Women</button>
-  <button>Unisex</button>
-</div>
+    <div class="controls-bar">
+      <label for="searchInput">Search Products</label>
+      <input type="search" id="searchInput" placeholder="Search by product name..." oninput="searchProducts()">
 
-<div class="gallery-grid">
-  <!-- PRODUCT 1 -->
-  <div class="gallery-item">
-    <img src="images/ace-jacaranda-tee.jpeg"
-         srcset="images/ace-jacaranda-tee.jpeg 480w, images/ace-jacaranda-tee.jpeg 1200w"
-         sizes="(max-width:767px) 100vw, (max-width:1023px) 50vw, 33vw"
-         alt="Mens Ace of Jacaranda Tee"
-         class="responsive-img">
-    <div class="product-info">
-      <h3>ACE OF JACARANDA TEE</h3>
-      <p>Men's Premium - Black</p>
-      <p class="price">R 450.00</p>
+      <label for="sortSelect">Sort By</label>
+      <select id="sortSelect" onchange="sortProducts(this.value)">
+        <option value="default">Featured</option>
+        <option value="low">Price: Low to High</option>
+        <option value="high">Price: High to Low</option>
+        <option value="name">Name: A to Z</option>
+      </select>
+    </div>
+
+    <div class="filters" role="group" aria-label="Filter by category">
+      <button type="button" class="filter-btn active" onclick="filterProducts('all')">All</button>
+      <button type="button" class="filter-btn" onclick="filterProducts('mens')">Men</button>
+      <button type="button" class="filter-btn" onclick="filterProducts('womens')">Women</button>
+      <button type="button" class="filter-btn" onclick="filterProducts('unisex')">Unisex</button>
+      <button type="button" class="filter-btn" onclick="filterProducts('hoodies')">Hoodies &amp; Crewnecks</button>
+    </div>
+
+    <p id="productCount" aria-live="polite">Showing 6 of 6 products</p>
+
+    <div id="gallery-grid" class="gallery-grid"></div>
+  </main>
+
+  <footer>
+    <p>&copy; <span id="year">2026</span> THE CAPITAL APPAREL. All rights reserved.</p>
+    <button type="button" id="backToTop" class="back-to-top" aria-label="Back to top" style="display:none;">&#8593;</button>
+  </footer>
+
+  <div id="lightbox" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.9);justify-content:center;align-items:center;flex-direction:column;z-index:1000;" aria-hidden="true">
+    <button type="button" onclick="closeLightbox()" aria-label="Close lightbox" style="color:#fff;background:transparent;border:none;position:absolute;top:20px;right:30px;font-size:40px;cursor:pointer;">&times;</button>
+    <img id="lightbox-img" src="" alt="" style="max-width:90%;max-height:80%;object-fit:contain;">
+    <p id="lightbox-caption" style="color:#fff;margin-top:12px;"></p>
+  </div>
+
+  <div id="productModal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);justify-content:center;align-items:center;z-index:1001;" aria-hidden="true">
+    <div style="background:#fff;color:#111;padding:2em;border-radius:8px;position:relative;max-width:420px;width:90%;">
+      <button type="button" onclick="closeModal()" aria-label="Close modal" style="position:absolute;top:10px;right:14px;background:transparent;border:none;font-size:24px;cursor:pointer;">&times;</button>
+      <h2>Product Enquiry</h2>
+      <p><label for="enquiryProduct">Product:</label> <input id="enquiryProduct" readonly></p>
+      <p>Price: <span id="modalPrice"></span></p>
+      <a href="enquiries.html"><button type="button">Go Enquire</button></a>
     </div>
   </div>
 
-  <!-- PRODUCT 2 -->
-  <div class="gallery-item">
-    <img src="images/boss-tee-mens.jpeg"
-         srcset="images/boss-tee-mens.jpeg 480w, images/boss-tee-mens.jpeg 1200w"
-         sizes="(max-width:767px) 100vw, (max-width:1023px) 50vw, 33vw"
-         alt="Mens Boss Tee"
-         class="responsive-img">
-    <div class="product-info">
-      <span class="tag">NEW DROP</span>
-      <h3>WEAR LIKE A BOSS - M</h3>
-      <p>Men's - White</p>
-      <p class="price">R 480.00</p>
-    </div>
-  </div>
-
-  <!-- PRODUCT 3 -->
-  <div class="gallery-item">
-    <img src="images/boss-tee-womens.jpeg"
-         srcset="images/boss-tee-womens.jpeg 480w, images/boss-tee-womens.jpeg 1200w"
-         sizes="(max-width:767px) 100vw, (max-width:1023px) 50vw, 33vw"
-         alt="Womens Boss Tee"
-         class="responsive-img">
-    <div class="product-info">
-      <span class="tag">NEW DROP</span>
-      <h3>WEAR LIKE A BOSS - W</h3>
-      <p>Women's - White</p>
-      <p class="price">R 480.00</p>
-    </div>
-  </div>
-
-  <!-- PRODUCT 4 -->
-  <div class="gallery-item">
-    <img src="images/hoodie-front.jpeg"
-         srcset="images/hoodie-front.jpeg 480w, images/hoodie-front.jpeg 1200w"
-         sizes="(max-width:767px) 100vw, (max-width:1023px) 50vw, 33vw"
-         alt="Capital Hoodie Front"
-         class="responsive-img">
-    <div class="product-info">
-      <span class="tag">BESTSELLER</span>
-      <h3>CAPITAL SIGNATURE HOODIE</h3>
-      <p>Unisex - Black</p>
-      <p class="price">R 950.00</p>
-    </div>
-  </div>
-
-<!-- PRODUCT 5 -->
- <div class="gallery-item">
-  <img src="images/mini-logo-tee.jpeg"
-      srcset="images/mini-logo-tee.jpeg 480w, images/mini-logo-tee.jpeg 1200w"
-      sizes="(max-width:767px) 100vw, (max-width:1023px) 50vw, 33vw"
-      alt="Unisex T-Shirt"
-      class="responsive-img">
-  <div class="product-info">
-    <span class="tag">UNISEX</span>
-    <h3>ESSENTIAL LOGO TEE</h3>
-    <p>Unisex - Black</p>
-    <p class="price">R 400.00</p>
-
-<!-- PRODUCT 6 -->
- <div class="gallery-item">
-  <img src="images/jacaranda-crewneck.jpeg"
-       srcset="images/jacaranda-crewneck.jpeg 480w, images/jacaranda-crewneck.jpeg 1200w"
-       sizes="(max-width:767px) 100vw, (max-width:1023px) 50vw, 33vw"
-       alt="Womes's Crewneck"
-       class="responsive-img">
-  <div class="product-info">
-    <span class="tag">NEW DROP</span>
-    <h3>JACARANDA CREWNECK</h3>
-    <p>Women's - White</p>
-    <p class="price">R 750.00</p>
-  </div>
- </div>
-</div>
-</main>
- 
-<footer><p>&copy; 2023 through 2026 THE CAPITAL APPAREL now.gg, All Rights reserved worldwide</p></footer>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/main.js"></script>
 </body>
 </html>
+ 
